@@ -47,46 +47,64 @@
   </header>
 
   <main>
-    <!-- ============================ HERO ============================ -->
-    <section class="hero" id="top">
-      <div class="sky" aria-hidden="true">
-        <div class="sun" id="sun"></div>
-        <svg class="birds" viewBox="0 0 300 80"><path d="M10 40q10-12 20 0q10-12 20 0" /><path d="M90 20q7-9 14 0q7-9 14 0" /><path d="M200 50q8-10 16 0q8-10 16 0" /></svg>
-      </div>
+    <!-- ============================ VOYAGE (scroll-driven 3D) ============================ -->
+    <section class="voyage" id="top" aria-label="From the tide to your kitchen">
+      <span class="voyage-anchor" id="process" aria-hidden="true"></span>
+      <div class="voyage-stage">
+        <canvas class="voyage-canvas" id="voyageCanvas" aria-hidden="true"></canvas>
+        <div class="voyage-shade" aria-hidden="true"></div>
 
-      <div class="hero-copy">
-        <p class="eyebrow reveal">From the shores of the Pearl City · Thoothukudi</p>
-        <h1 class="reveal">Sun-dried<br /><em>the slow way.</em></h1>
-        <p class="lede reveal">Caught at dawn, cleaned by hand, rubbed with sea salt and turmeric, then dried under the Thoothukudi sun. Real <span lang="ta">கருவாடு</span>, packed fresh and shipped across India.</p>
-        <div class="hero-ctas reveal">
-          <a class="btn btn-primary" href="#shop">Shop this week's catch</a>
-          <a class="btn btn-ghost" href="#bulk">Bulk &amp; restaurant orders</a>
+        <div class="chapters">
+          <article class="chapter ch-intro tone-dark" data-from="0" data-to="0.1">
+            <p class="eyebrow">From the shores of the Pearl City · Thoothukudi</p>
+            <h1>Sun-dried<br /><em>the slow way.</em></h1>
+            <p class="lede">Caught at dawn, cleaned by hand, rubbed with sea salt and turmeric, then dried under the Thoothukudi sun. Real <span lang="ta">கருவாடு</span>, packed fresh and shipped across India.</p>
+            <div class="hero-ctas">
+              <a class="btn btn-primary" href="#shop">Shop this week's catch</a>
+              <a class="btn btn-ghost" href="#bulk">Bulk &amp; restaurant orders</a>
+            </div>
+          </article>
+
+          <article class="chapter tone-light" data-from="0.15" data-to="0.31">
+            <p class="ch-num"><b>01</b><span>5:00 am</span></p>
+            <h2>The dawn <em>catch</em></h2>
+            <p>Country boats come home to the Thoothukudi harbour as the sky turns pink. We pick only the freshest fish, firm and bright-eyed, straight off the boats.</p>
+          </article>
+
+          <article class="chapter tone-light" data-from="0.34" data-to="0.52">
+            <p class="ch-num"><b>02</b><span>Gulf of Mannar</span></p>
+            <h2>Shoals of the <em>Pearl Coast</em></h2>
+            <p>Nethili, Vaalai, Kanava, Eral, Sura. The same warm, shallow waters that gave Thoothukudi its pearls give us the fish we've dried for generations.</p>
+          </article>
+
+          <article class="chapter tone-light" data-from="0.56" data-to="0.7">
+            <p class="ch-num"><b>03</b><span>8:00 am</span></p>
+            <h2>Clean <em>&amp;</em> salt</h2>
+            <p>Each fish is gutted, washed in clean water and rubbed by hand with sea salt and a little turmeric, a natural preservative. Nothing else.</p>
+          </article>
+
+          <article class="chapter tone-dark" data-from="0.74" data-to="0.87">
+            <p class="ch-num"><b>04</b><span>Days 1–3</span></p>
+            <h2>Sun on the <em>racks</em></h2>
+            <p>The fish dries on raised bamboo racks in the coastal sun and sea breeze, turned by hand and never touching the sand.</p>
+          </article>
+
+          <article class="chapter ch-final tone-dark" data-from="0.9" data-to="1">
+            <p class="ch-num"><b>05</b><span>Day 4</span></p>
+            <h2>Sealed, shipped,<br /><em>yours.</em></h2>
+            <p>Sorted and vacuum-sealed in odour-proof packs, then delivered anywhere in India. Your neighbours won't know.</p>
+            <div class="hero-ctas">
+              <a class="btn btn-primary" href="#shop">Shop this week's catch</a>
+              <a class="btn btn-ghost" href="#story">Our story</a>
+            </div>
+          </article>
         </div>
-      </div>
 
-      <!-- drying rack -->
-      <div class="rack" aria-hidden="true">
-        <div class="rack-pole left"></div>
-        <div class="rack-pole right"></div>
-        <div class="rack-rope"></div>
-        <div class="rack-fish" style="--d:0s;--x:8%"></div>
-        <div class="rack-fish" style="--d:.6s;--x:24%"></div>
-        <div class="rack-fish small" style="--d:1.1s;--x:39%"></div>
-        <div class="rack-fish" style="--d:.3s;--x:54%"></div>
-        <div class="rack-fish small" style="--d:.9s;--x:69%"></div>
-        <div class="rack-fish" style="--d:1.4s;--x:84%"></div>
+        <div class="voyage-hud" aria-hidden="true"><span data-hud-label>Surface</span><b data-hud-value>8°48′N · 78°09′E</b></div>
+        <div class="voyage-rail" aria-hidden="true"><span class="rail-fill"></span></div>
+        <div class="voyage-cue" aria-hidden="true"><span class="cue-mouse"><span></span></span>Scroll to dive</div>
       </div>
-
-      <div class="sea" aria-hidden="true">
-        <svg class="boat" viewBox="0 0 160 70"><path d="M8 40h144l-18 20H30z" fill="#0b2a3c"/><path d="M80 40V4l34 30z" fill="#f3e6cf"/><path d="M76 40V8L50 34z" fill="#e2673a"/></svg>
-        <svg class="wave w1" viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 60c120-40 240-40 360 0s240 40 360 0 240-40 360 0 240 40 360 0v60H0z"/></svg>
-        <svg class="wave w2" viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 70c120-30 240-30 360 0s240 30 360 0 240-30 360 0 240 30 360 0v50H0z"/></svg>
-        <svg class="wave w3" viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 80c60-22 120-22 180 0s120 22 180 0 c60-22 120-22 180 0s120 22 180 0 c60-22 120-22 180 0s120 22 180 0 c60-22 120-22 180 0s120 22 180 0v40H0z"/></svg>
-      </div>
-      <canvas class="fish-canvas" id="fishCanvas" aria-hidden="true"></canvas>
-      <a class="scroll-cue" href="#promise" aria-label="Scroll down"><span></span></a>
     </section>
-
     <!-- ============================ PROMISE ============================ -->
     <section class="promise" id="promise">
       <ul>
@@ -130,37 +148,6 @@
         <p>We still do it that way. Our fish comes straight off the boats at dawn and is cleaned and salted on the same day. It dries on bamboo racks a few metres from the waves. Nothing is added that your grandmother wouldn't recognise.</p>
         <p class="signature">The Muthunagar family</p>
       </div>
-    </section>
-
-    <!-- ============================ PROCESS ============================ -->
-    <section class="process" id="process">
-      <div class="section-head light">
-        <p class="eyebrow">How it's made</p>
-        <h2>From the boat <em>to your kitchen</em></h2>
-      </div>
-      <div class="sunpath" aria-hidden="true"><div class="sunpath-sun" id="sunpathSun"></div></div>
-      <ol class="steps">
-        <li class="step reveal">
-          <span class="step-time">5:00 am</span>
-          <h3>The dawn catch</h3>
-          <p>Country boats return to the Thoothukudi harbour. We pick only the freshest fish, firm and bright-eyed.</p>
-        </li>
-        <li class="step reveal">
-          <span class="step-time">8:00 am</span>
-          <h3>Clean &amp; salt</h3>
-          <p>Each fish is gutted, washed in clean water and rubbed with sea salt and a little turmeric, which is a natural preservative.</p>
-        </li>
-        <li class="step reveal">
-          <span class="step-time">Days 1–3</span>
-          <h3>Sun on the racks</h3>
-          <p>The fish dries on raised racks in the coastal sun and sea breeze. It's turned by hand and never touches the sand.</p>
-        </li>
-        <li class="step reveal">
-          <span class="step-time">Day 4</span>
-          <h3>Seal &amp; ship</h3>
-          <p>We sort it and vacuum-seal it in odour-proof packs, then ship it to you. Your neighbours won't know.</p>
-        </li>
-      </ol>
     </section>
 
     <!-- ============================ KITCHEN ============================ -->
@@ -301,6 +288,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="/app.js" defer></script>
-  <script src="/fish.js" defer></script>
+  <script src="/voyage.js" defer></script>
 </body>
 </html>

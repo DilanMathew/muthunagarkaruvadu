@@ -663,18 +663,13 @@
     toast._t = setTimeout(() => t.classList.remove('on'), 2200);
   }
 
-  const nav = $('#nav'), sun = $('#sun'), process = $('#process'), pathSun = $('.sunpath');
+  const nav = $('#nav');
   let ticking = false;
   function onScroll() {
     if (ticking) return;
     ticking = true;
     requestAnimationFrame(() => {
-      const y = scrollY;
-      nav.classList.toggle('scrolled', y > 40);
-      if (y < innerHeight * 1.2) sun.style.setProperty('--sun', (-y * 0.25).toFixed(1));
-      const r = process.getBoundingClientRect();
-      const p = Math.min(1, Math.max(0, (innerHeight * 0.75 - r.top) / (r.height * 0.8)));
-      pathSun.style.setProperty('--p', p.toFixed(3));
+      nav.classList.toggle('scrolled', scrollY > 40);
       ticking = false;
     });
   }
