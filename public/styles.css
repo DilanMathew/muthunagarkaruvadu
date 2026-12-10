@@ -156,6 +156,8 @@ p { margin: 0 0 1em; }
 .boat { position: absolute; width: 120px; bottom: 112px; left: 8%; animation: bob 4s ease-in-out infinite, sail 60s linear infinite; }
 @keyframes bob { 50% { transform: translateY(6px) rotate(-2deg); } }
 @keyframes sail { from { left: -10%; } to { left: 105%; } }
+.fish-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; opacity: 0; transition: opacity 1.2s ease; }
+.fish-canvas.on { opacity: 1; }
 .scroll-cue { position: absolute; z-index: 4; left: 50%; bottom: 24px; width: 26px; height: 42px; border: 2px solid rgba(255,255,255,.8); border-radius: 14px; transform: translateX(-50%); }
 .scroll-cue span { position: absolute; left: 50%; top: 8px; width: 4px; height: 8px; margin-left: -2px; border-radius: 2px; background: #fff; animation: cue 1.8s ease-in-out infinite; }
 @keyframes cue { 60% { transform: translateY(12px); opacity: 0; } }
